@@ -8,8 +8,9 @@ st.caption("This application generates Questions and answers for interviews")
 role = st.selectbox("Job role",["Python Developer","ML Developer","Data Analyst","Software Engineer","DevOps Engineer","Network Engineer"])
 difficulty = st.selectbox("Difficulty",["beginner","intermediate","Advancer"])
 mymodel = st.selectbox("model",["qwen/qwen3.8-27b","openai/gpt-oss-20b","openai/gpt-oss-120b"])
+nq = st.slider("Number of questions",1,10,1)
 key = st.secrets['GROQ_API_KEY']
-prompt = "Give 5 Frequently asked Interview Question with Answers for the job role" + role + "with" +difficulty+ "difficulty level"
+prompt = "Give" +nq 5 "Frequently asked Interview Question with Answers for the job role" + role + "with" + difficulty + "difficulty level"
 client = Groq(api_key = key)
 if st.button("Generate"):
   response = client.chat.completions.create(
@@ -27,5 +28,3 @@ temperature = 0.3
 )
   st.write(response.choices[0].message.content)
 st.caption("Powered by GitHub and Streamlit")
-questions = st.slider("how many questions", min_value=1, max_value=10,  step=1)
-st.write("You are", total questions, "answers.")
