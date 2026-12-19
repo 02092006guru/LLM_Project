@@ -26,4 +26,4 @@ messages = [
 temperature = 0.3
 )
 st.write(response.choices[0].message.content)
-st.caption(Powered by GitHub and Streamlit")
+st.caption("Powered by GitHub and Streamlit")
